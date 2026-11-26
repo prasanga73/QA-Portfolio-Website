@@ -4,7 +4,11 @@ import {
   darazRequirementCount,
   secondTestCases,
   apiRequests,
-  jmeterScenarios
+  jmeterScenarios,
+  playgroundCoverage,
+  playgroundTestCaseCount,
+  playgroundRequirementCount,
+  playgroundFeaturedTestCase
 } from '../data/portfolioData';
 
 const findTestCase = (testCases, id) => testCases.find(testCase => testCase.id === id);
@@ -49,6 +53,25 @@ const projects = [
     links: [
       { label: 'Test cases', href: GITHUB_LINKS.securityExcel },
       { label: 'Test data', href: GITHUB_LINKS.securityTestData }
+    ]
+  },
+  {
+    name: 'QA Playground test design',
+    metric: `${playgroundTestCaseCount} test cases · ${playgroundRequirementCount} requirements`,
+    tools: 'Manual testing, test design, requirements traceability, e-commerce web app',
+    outcome: 'Designed requirements, scenarios and test cases for every page of an e-commerce app (login, products, cart, orders and profile), traceable from requirement to test case.',
+    approach: [
+      'Split each page into components, wrote one testable requirement per component, then one scenario per requirement (85 in total).',
+      'Expanded every scenario into detailed test cases with preconditions, steps, test data and expected results, 250 in total.',
+      'Covered positive, negative and boundary inputs: empty and malformed values, password masking, CAPTCHA, repeated clicks, session handling and role permissions.',
+      'Wrote a short roadmap that explains the method from a blank page to an executable test suite.'
+    ],
+    featuredTestCase: playgroundFeaturedTestCase,
+    coverage: playgroundCoverage,
+    links: [
+      { label: 'Login test design', href: GITHUB_LINKS.playgroundLoginExcel },
+      { label: 'All test designs', href: GITHUB_LINKS.playgroundDir },
+      { label: 'Roadmap', href: GITHUB_LINKS.playgroundRoadmap }
     ]
   },
   {
@@ -112,7 +135,7 @@ function FeaturedTestCase({ testCase }) {
   return (
     <div className="test-case">
       <p className="detail-heading">
-        Sample test case · {testCase.id} · {testCase.priority} priority
+        Sample test case · {testCase.id}{testCase.priority ? ` · ${testCase.priority} priority` : ''}
       </p>
       <p className="test-case-title">{testCase.title}</p>
       <ol className="test-case-steps">
@@ -146,6 +169,39 @@ function TestCaseTable({ testCases }) {
         </tbody>
       </table>
     </details>
+  );
+}
+
+function CoverageTable({ rows }) {
+  const total = key => rows.reduce((sum, row) => sum + row[key], 0);
+  return (
+    <table className="data-table">
+      <caption className="detail-heading">Coverage by page</caption>
+      <thead>
+        <tr>
+          <th scope="col">Page</th>
+          <th scope="col" className="cell-number">Requirements</th>
+          <th scope="col" className="cell-number">Scenarios</th>
+          <th scope="col" className="cell-number">Test cases</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(row => (
+          <tr key={row.page}>
+            <th scope="row">{row.page}</th>
+            <td className="cell-number">{row.requirements}</td>
+            <td className="cell-number">{row.scenarios}</td>
+            <td className="cell-number">{row.testCases}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row">Total</th>
+          <td className="cell-number">{total('requirements')}</td>
+          <td className="cell-number">{total('scenarios')}</td>
+          <td className="cell-number">{total('testCases')}</td>
+        </tr>
+      </tbody>
+    </table>
   );
 }
 
@@ -253,6 +309,7 @@ export default function ProjectsSection() {
                   <p className="case-study-finding"><span>What I found:</span> {project.finding}</p>
                 )}
                 {project.featuredTestCase && <FeaturedTestCase testCase={project.featuredTestCase} />}
+                {project.coverage && <CoverageTable rows={project.coverage} />}
                 {project.testCases && <TestCaseTable testCases={project.testCases} />}
                 {project.loginMatrix && <LoginMatrixTable />}
                 {project.apiRequests && <RequestTable requests={project.apiRequests} />}

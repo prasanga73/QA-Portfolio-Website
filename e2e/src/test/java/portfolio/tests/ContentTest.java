@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 public class ContentTest extends BaseTest {
 
-    private static final int EXPECTED_CASE_STUDIES = 5;
+    private static final int EXPECTED_CASE_STUDIES = 6;
 
     @Test
     public void everyCaseStudyHasMetricLinksAndExpandableDetails() {

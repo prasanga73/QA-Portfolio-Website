@@ -16,6 +16,9 @@ export const GITHUB_LINKS = {
   manualDarazDir: "https://github.com/prasanga73/QA-Portfolio/tree/main/01-manual-testing/daraz-search-feature",
   darazExcel: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/daraz-search-feature/DarazTestCases.xlsx",
   darazPdf: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/daraz-search-feature/Requirements_Daraz_Search_Feature-239963.pdf",
+  playgroundDir: "https://github.com/prasanga73/QA-Portfolio/tree/main/01-manual-testing/qa-playground",
+  playgroundLoginExcel: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/qa-playground/Login_Test_Design_QA_Playground.xlsx",
+  playgroundRoadmap: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/qa-playground/Roadmap.pdf",
   manualSecurityDir: "https://github.com/prasanga73/QA-Portfolio/tree/main/01-manual-testing/login-auth-security",
   securityExcel: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/login-auth-security/LoginAuthTestCases.xlsx",
   securityTestData: "https://github.com/prasanga73/QA-Portfolio/blob/main/01-manual-testing/login-auth-security/login-test-data.csv",
@@ -806,18 +809,40 @@ export const apiRequests = [
   { method: "GET", path: "/auth/profile", name: "Profile with bearer token" }
 ];
 
+export const playgroundCoverage = [
+  { page: "Login", requirements: 12, scenarios: 12, testCases: 26 },
+  { page: "Products", requirements: 20, scenarios: 20, testCases: 64 },
+  { page: "Cart", requirements: 19, scenarios: 19, testCases: 57 },
+  { page: "Orders", requirements: 17, scenarios: 17, testCases: 52 },
+  { page: "Profile", requirements: 17, scenarios: 17, testCases: 51 }
+];
+
+export const playgroundTestCaseCount = playgroundCoverage.reduce((sum, row) => sum + row.testCases, 0);
+export const playgroundRequirementCount = playgroundCoverage.reduce((sum, row) => sum + row.requirements, 0);
+
+export const playgroundFeaturedTestCase = {
+  id: "TC-LOGIN-002",
+  scenarioId: "TS-LOGIN-002",
+  reqId: "REQ-LOGIN-002",
+  title: "Verify that submitting the login form with both fields empty is blocked",
+  steps: "1. Leave the identifier field empty\n2. Leave the password field empty\n3. Click Sign In\n4. Observe the validation messages and the page state",
+  expected: "Submission is blocked, required-field messages are shown for both fields and no login request is sent"
+};
+
 export const darazRequirementCount = new Set(darazTestCases.map(testCase => testCase.reqId)).size;
+
+export const secondRequirementCount = new Set(secondTestCases.map(testCase => testCase.reqId)).size;
 
 export const metrics = [
   {
-    value: String(darazTestCases.length + secondTestCases.length),
+    value: String(darazTestCases.length + secondTestCases.length + playgroundTestCaseCount),
     label: "manual test cases",
-    note: `${darazTestCases.length} Daraz search + ${secondTestCases.length} auth and security`
+    note: `${darazTestCases.length} Daraz search + ${secondTestCases.length} auth and security + ${playgroundTestCaseCount} QA Playground`
   },
   {
-    value: String(darazRequirementCount),
+    value: String(darazRequirementCount + secondRequirementCount + playgroundRequirementCount),
     label: "requirements traced",
-    note: "Every Daraz test case mapped to a requirement"
+    note: "Every manual test case mapped to a requirement"
   },
   {
     value: String(apiRequests.length),
